@@ -58,7 +58,8 @@ node express_route.js
 
 ### 5.3. Route có tham số
 
-![Route có tham số](images/05.png)
+<img width="463" height="169" alt="05" src="https://github.com/user-attachments/assets/402beab7-af8c-4594-9d80-c1a137f6a8e4" />
+
 
 ### 5.4. Xử lý đường dẫn không tồn tại
 
@@ -138,35 +139,39 @@ Truy cập: http://localhost:3000/calculator
 
 10 + 20 = 30.
 
-![Phép cộng](images/13.png)
+<img width="417" height="501" alt="13" src="https://github.com/user-attachments/assets/c9e084c0-9137-47c9-8318-60c88a4ef705" />
+
 
 ### 9.5. Kết quả phép trừ
 
 30 - 10 = 20.
 
-![Phép trừ](images/14.png)
+<img width="374" height="502" alt="14" src="https://github.com/user-attachments/assets/c0f689f8-01a6-4cb2-91e6-b286544a40a8" />
+
 
 ### 9.6. Kết quả phép nhân
 
 10 x 5 = 50.
 
-![Phép nhân](images/15.png)
+<img width="350" height="501" alt="15" src="https://github.com/user-attachments/assets/326fb3d3-4772-49c4-b933-1e986fbf13e1" />
+
 
 ### 9.7. Kết quả phép chia
 
 40 / 5 = 8.
 
-![Phép chia](images/16.png)
+<img width="363" height="502" alt="16" src="https://github.com/user-attachments/assets/8700ff0a-dba0-4998-94c1-da11d2cd98df" />
+
 
 ### 9.8. Kiểm tra lỗi chia cho 0
 
-![Xử lý lỗi MVC](images/17.png)
+<img width="901" height="306" alt="17" src="https://github.com/user-attachments/assets/7cd61fb1-d9fa-4501-81c1-bb7ac3ae000e" />
+
 
 ### 9.9. Kiểm tra kết quả bằng 0
 
 10 - 10 = 0.
-
-![Kết quả bằng 0](images/18.png)
+<img width="412" height="513" alt="18" src="https://github.com/user-attachments/assets/5756feaa-5f6f-4cde-8501-b19aff27ce46" />
 
 ## 10. Kết quả đạt được
 
