@@ -1,0 +1,14 @@
+{
+    "name": "bai04-bt02",
+    "version": "1.0.0",
+    "description": "Quan ly san pham - Nguyen Le Duy Anh",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "author": "Nguyen Le Duy Anh",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.21.2"
+    }
+}
