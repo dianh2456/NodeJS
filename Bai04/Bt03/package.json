@@ -1,0 +1,15 @@
+{
+    "name": "duy-anh-street-code-bt03",
+    "version": "1.0.0",
+    "description": "Website ca nhan Graffiti - Express Middleware",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "node --watch app.js"
+    },
+    "author": "Nguyễn Lê Duy Anh",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.21.2"
+    }
+}
