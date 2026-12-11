@@ -1,0 +1,20 @@
+{
+    "name": "bt01-duy-anh",
+    "version": "1.0.0",
+    "description": "Personal portfolio website using Node.js and Express",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "keywords": [
+        "nodejs",
+        "express",
+        "portfolio"
+    ],
+    "author": "Duy Anh",
+    "license": "ISC",
+    "dependencies": {
+        "express": "^5.3.0"
+    }
+}
