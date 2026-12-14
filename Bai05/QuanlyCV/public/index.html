@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm điều hành công việc</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">NEXUS<span>01</span></div>
+        <p class="subtitle">TRẠM ĐIỀU HÀNH CÁ NHÂN</p>
+
+        <div class="menu-title">HỆ THỐNG ĐIỀU KHIỂN</div>
+
+        <button onclick="setFilter('', '')">◈ Tổng quan</button>
+        <button onclick="setFilter('', '')">▤ Tất cả công việc</button>
+        <button onclick="setFilter('pending', '')">◷ Chờ thực hiện</button>
+        <button onclick="setFilter('in-progress', '')">◎ Đang thực hiện</button>
+        <button onclick="setFilter('completed', '')">✓ Đã hoàn thành</button>
+        <button onclick="setFilter('', 'high')">⚡ Ưu tiên cao</button>
+
+        <div class="system">
+            <span class="signal"></span>
+            <span id="connection">Đang kết nối</span>
+            <p>PHIÊN BẢN 01.00</p>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <small>TRUNG TÂM CHỈ HUY / TỔNG QUAN</small>
+                <h1>ĐIỀU HÀNH NHIỆM VỤ</h1>
+            </div>
+            <div id="clock"></div>
+        </header>
+
+        <section class="metrics">
+            <article>
+                <small>TỔNG NHIỆM VỤ</small>
+                <strong id="total">00</strong>
+                <div class="line blue"></div>
+            </article>
+
+            <article>
+                <small>ĐANG THỰC HIỆN</small>
+                <strong id="progress">00</strong>
+                <div class="line yellow"></div>
+            </article>
+
+            <article>
+                <small>ĐÃ HOÀN THÀNH</small>
+                <strong id="completed">00</strong>
+                <div class="line green"></div>
+            </article>
+
+            <article>
+                <small>ƯU TIÊN CAO</small>
+                <strong id="high">00</strong>
+                <div class="line red"></div>
+            </article>
+        </section>
+
+        <section class="control">
+            <div class="panel">
+                <h3>THÔNG SỐ NHIỆM VỤ</h3>
+
+                <div class="gauge" id="gauge">
+                    <div>
+                        <strong id="percent">0%</strong>
+                        <small>HOÀN THÀNH</small>
+                    </div>
+                </div>
+
+                <p>HIỆU SUẤT ĐIỀU HÀNH</p>
+
+                <div class="gauge second">
+                    <div>
+                        <strong id="remaining">00</strong>
+                        <small>CÒN LẠI</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel spacecraft">
+                <h3>MÔ PHỎNG TRẠM KHÔNG GIAN</h3>
+
+                <svg viewBox="0 0 300 350">
+                <defs>
+                    <linearGradient id="metal">
+                        <stop offset="0%" stop-color="#424953"/>
+                        <stop offset="45%" stop-color="#e2e5e9"/>
+                        <stop offset="100%" stop-color="#656c76"/>
+                    </linearGradient>
+                    <linearGradient id="glass">
+                        <stop offset="0%" stop-color="#142a40"/>
+                        <stop offset="100%" stop-color="#070b11"/>
+                    </linearGradient>
+                </defs>
+
+                <circle cx="150" cy="175" r="125"
+                    fill="none" stroke="#223247"
+                    stroke-dasharray="4 8"/>
+
+                <circle cx="150" cy="175" r="105"
+                    fill="none" stroke="#182536"/>
+
+                <path d="M150 25 Q112 43 99 112
+                    L91 164 Q150 188 209 164
+                    L201 112 Q188 43 150 25Z"
+                    fill="url(#metal)" stroke="#c2c8d0"/>
+
+                <path d="M126 72 Q150 52 174 72
+                    L181 100 Q150 110 119 100Z"
+                    fill="url(#glass)"/>
+
+                <circle cx="150" cy="131" r="13"
+                    fill="#111820" stroke="#808c99"/>
+
+                <path d="M99 175 L201 175
+                    L216 284 L84 284Z"
+                    fill="url(#metal)" stroke="#707a88"/>
+
+                <path d="M118 183 L110 277
+                    M150 183 L150 277
+                    M182 183 L190 277"
+                    stroke="#454e59" fill="none"/>
+
+                <rect x="90" y="284" width="120"
+                    height="15" rx="3" fill="#454e59"/>
+
+                <path d="M112 299 L122 320 L132 299
+                    M168 299 L178 320 L188 299"
+                    fill="#258aff" opacity=".8"/>
+
+                <circle cx="150" cy="131" r="4"
+                    fill="#40baff"/>
+
+                <path d="M10 175 H75 M225 175 H290"
+                    stroke="#3b8bd8" stroke-dasharray="5 5"/>
+            </svg>
+
+                <div class="online">● TRẠM ĐIỀU HÀNH NEXUS</div>
+            </div>
+
+            <div class="panel telemetry">
+                <h3>PHÂN TÍCH DỮ LIỆU</h3>
+
+                <label>Đã hoàn thành</label>
+                <div class="track"><i id="barCompleted"></i></div>
+
+                <label>Đang thực hiện</label>
+                <div class="track"><i id="barProgress"></i></div>
+
+                <label>Chờ thực hiện</label>
+                <div class="track"><i id="barPending"></i></div>
+
+                <label>Ưu tiên cao</label>
+                <div class="track"><i id="barHigh"></i></div>
+
+                <label>Quá thời hạn</label>
+                <div class="track"><i id="barLate"></i></div>
+
+                <div class="alert">
+                    Nhiệm vụ quá hạn:
+                    <strong id="late">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel task-panel">
+            <div class="task-header">
+                <h3>DANH SÁCH NHIỆM VỤ</h3>
+
+                <input id="search" placeholder="Tìm kiếm công việc..." oninput="loadTasks()">
+
+                <button class="primary" onclick="openForm()">
+                + TẠO NHIỆM VỤ
+            </button>
+            </div>
+
+            <div id="message"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nhiệm vụ</th>
+                            <th>Thời hạn</th>
+                            <th>Ưu tiên</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            NEXUS 01 — HỆ THỐNG QUẢN LÝ CÔNG VIỆC CÁ NHÂN
+        </footer>
+    </main>
+
+    <dialog id="modal">
+        <form id="taskForm">
+            <h2 id="formTitle">TẠO NHIỆM VỤ</h2>
+
+            <input type="hidden" id="taskId">
+
+            <label>Tiêu đề công việc</label>
+            <input id="title" required maxlength="150">
+
+            <label>Mô tả công việc</label>
+            <textarea id="description" rows="4"></textarea>
+
+            <label>Thời hạn</label>
+            <input type="datetime-local" id="deadline" required>
+
+            <label>Mức độ ưu tiên</label>
+            <select id="priority">
+            <option value="low">Thấp</option>
+            <option value="medium" selected>Trung bình</option>
+            <option value="high">Cao</option>
+        </select>
+
+            <label>Trạng thái</label>
+            <select id="status">
+            <option value="pending">Chờ thực hiện</option>
+            <option value="in-progress">Đang thực hiện</option>
+            <option value="completed">Đã hoàn thành</option>
+        </select>
+
+            <div class="actions">
+                <button type="button" onclick="closeForm()">Hủy bỏ</button>
+                <button type="submit" class="primary">Lưu nhiệm vụ</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
