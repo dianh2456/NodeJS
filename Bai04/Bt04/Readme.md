@@ -1,118 +1,280 @@
-# BT04 - GRADE STUDIO
+# TRẠM ĐIỂM – ỨNG DỤNG TÍNH ĐIỂM HỌC TẬP
 
-## Thông tin sinh viên
+## 1. Thông tin sinh viên
 
 - Họ và tên: Nguyễn Lê Duy Anh
 - Môn học: NodeJS
-- Bài thực hành: Bai04 - Bt04
-- Tên ứng dụng: Grade Studio
+- Bài thực hành: Bai04 – Bt04
+- Tên ứng dụng: Trạm Điểm
+- Phiên bản hiện tại: 1.1
 
-## 1. Giới thiệu ứng dụng
+## 2. Giới thiệu ứng dụng
 
-Ứng dụng tính điểm trung bình và xếp loại học tập
-được xây dựng bằng Node.js, Express và Pug.
+Trạm Điểm là ứng dụng tính điểm trung bình và xếp loại
+học tập của sinh viên, được xây dựng bằng Node.js,
+Express và Pug.
 
-Giao diện được thiết kế theo phong cách cá nhân
-Nguyễn Lê Duy Anh với màu tím, hồng và xanh neon.
+Giao diện được thiết kế theo phong cách cá nhân,
+sử dụng nền đen kết hợp màu xanh neon và cam,
+tạo điểm nhấn trẻ trung, mạnh mẽ và sáng tạo.
 
-## 2. Các chức năng
+Toàn bộ giao diện sử dụng tiếng Việt.
 
-- Nhập họ tên sinh viên.
+## 3. Các chức năng chính
+
+- Nhập họ và tên sinh viên.
 - Nhập điểm thường xuyên, giữa kỳ và cuối kỳ.
-- Tiếp nhận dữ liệu bằng phương thức POST.
-- Tính điểm trung bình theo trọng số 20%, 30%, 50%.
-- Hiển thị kết quả và xếp loại học tập.
+- Gửi dữ liệu từ biểu mẫu bằng phương thức POST.
+- Tính điểm trung bình theo trọng số.
+- Tự động xếp loại kết quả học tập.
 - Kiểm tra tính hợp lệ của dữ liệu.
-- Middleware ghi nhật ký và xử lý lỗi.
-- Triển khai và cập nhật ứng dụng trên Render.
+- Hiển thị thông báo khi nhập sai.
+- Sử dụng Middleware xử lý lỗi.
+- Cho phép nhập lại thông tin.
+- Hỗ trợ giao diện trên máy tính và điện thoại.
 
-## 3. Công nghệ sử dụng
+## 4. Công nghệ sử dụng
 
-- Node.js
-- Express.js
-- Pug Template Engine
-- HTML/CSS
-- GitHub
-- Render
+- Node.js: Xây dựng máy chủ.
+- Express: Xử lý đường dẫn và yêu cầu HTTP.
+- Pug: Xây dựng giao diện động.
+- HTML/CSS: Thiết kế và trình bày giao diện.
+- GitHub: Quản lý mã nguồn.
+- Render: Triển khai ứng dụng trực tuyến.
 
-## PHẦN I. CHẠY TRÊN LOCALHOST
+## 5. Cấu trúc thư mục
 
-### Bước 1: Cài đặt thư viện
+```text
+NodeJS/
+└── Bai04/
+    └── Bt04/
+        ├── app.js
+        ├── package.json
+        ├── package-lock.json
+        ├── .gitignore
+        ├── Readme.md
+        ├── views/
+        │   └── index.pug
+        ├── public/
+        │   └── style.css
+        └── images/
+            ├── 01-terminal.png
+            ├── 02-form.png
+            ├── 03-result.png
+            ├── 04-error.png
+            ├── 05-render.png
+            ├── 06-host.png
+            ├── 07-commit.png
+            ├── 08-update.png
+            └── 09-version.png
+```
+
+## 6. Công thức tính điểm
+
+Điểm trung bình = Điểm thường xuyên × 20%
++ Điểm giữa kỳ × 30% + Điểm cuối kỳ × 50%.
+
+| Thành phần | Trọng số |
+|------------|----------|
+| Điểm thường xuyên | 20% |
+| Điểm giữa kỳ | 30% |
+| Điểm cuối kỳ | 50% |
+
+### Bảng xếp loại
+
+| Điểm trung bình | Xếp loại |
+|-----------------|----------|
+| Từ 9 đến 10 | Xuất sắc |
+| Từ 8 đến dưới 9 | Giỏi |
+| Từ 6.5 đến dưới 8 | Khá |
+| Từ 5 đến dưới 6.5 | Trung bình |
+| Dưới 5 | Yếu |
+
+---
+
+# PHẦN I. CHẠY ỨNG DỤNG TRÊN LOCALHOST
+
+## 1. Các lệnh thực hiện
+
+Mở Terminal tại thư mục Bt04.
+
+Cài đặt các thư viện:
 
 ```bash
 npm install
 ```
 
-### Bước 2: Khởi động ứng dụng
+Khởi động ứng dụng:
 
 ```bash
 npm start
 ```
 
-### Bước 3: Truy cập ứng dụng
+Truy cập địa chỉ:
 
 http://localhost:3000
 
-### Hình 1: Khởi động server
+## 2. Hình ảnh kết quả thực hiện
 
-![Terminal](images/01-terminal.png)
+### Ảnh 1. Khởi động máy chủ thành công
 
-### Hình 2: Giao diện ứng dụng
+![Khởi động máy chủ](images/01-terminal.png)
 
-![Trang chủ](images/02-form.png)
+Máy chủ Node.js hoạt động tại cổng 3000.
 
-### Hình 3: Kết quả tính điểm
+### Ảnh 2. Giao diện chính của ứng dụng
 
-![Kết quả](images/03-result.png)
+![Giao diện chính](images/02-form.png)
 
-### Hình 4: Kiểm tra dữ liệu không hợp lệ
+Giao diện Trạm Điểm mang dấu ấn cá nhân
+Nguyễn Lê Duy Anh.
+
+### Ảnh 3. Kết quả tính điểm
+
+![Kết quả tính điểm](images/03-result.png)
+
+Dữ liệu kiểm thử:
+
+- Họ tên: Nguyễn Lê Duy Anh.
+- Điểm thường xuyên: 8.
+- Điểm giữa kỳ: 9.
+- Điểm cuối kỳ: 9.
+
+Kết quả:
+
+- Điểm trung bình: 8.80.
+- Xếp loại: Giỏi.
+
+### Ảnh 4. Kiểm tra dữ liệu không hợp lệ
 
 ![Thông báo lỗi](images/04-error.png)
 
-## PHẦN II. TRIỂN KHAI TRÊN HOSTING
+Khi nhập điểm vượt quá 10, hệ thống hiển thị
+thông báo lỗi và yêu cầu nhập lại dữ liệu hợp lệ.
 
-### Bước 1: Đăng mã nguồn lên GitHub
+---
 
-Repository: NodeJS/Bai04/Bt04
+# PHẦN II. TRIỂN KHAI ỨNG DỤNG TRÊN HOSTING
 
-### Bước 2: Tạo Web Service trên Render
+## 1. Dịch vụ hosting
 
-- Name: bt04-duyanh
-- Language: Node
-- Branch: master
-- Root Directory: Bai04/Bt04
-- Build Command: npm install
-- Start Command: npm start
-- Instance Type: Free
+Sử dụng Render để triển khai ứng dụng Node.js
+trên môi trường trực tuyến.
 
-### Bước 3: Triển khai ứng dụng
+Trang chủ Render:
 
-![Render](images/05-render.png)
+https://render.com
 
-### Bước 4: Truy cập ứng dụng trên hosting
+## 2. Các bước triển khai
 
-Link ứng dụng: [Bổ sung link Render tại đây]
+- Đăng mã nguồn ứng dụng lên GitHub.
+- Đăng nhập Render bằng tài khoản GitHub.
+- Tạo Web Service.
+- Kết nối repository NodeJS.
+- Thiết lập thư mục chứa mã nguồn.
+- Cấu hình lệnh cài đặt và khởi động.
+- Triển khai ứng dụng.
 
-![Hosting](images/06-host.png)
+### Thông tin cấu hình
 
-### Bước 5: Cập nhật mã nguồn trên GitHub
+| Thuộc tính | Giá trị |
+|------------|---------|
+| Name | bt04-duyanh |
+| Language | Node |
+| Branch | master |
+| Root Directory | Bai04/Bt04 |
+| Build Command | npm install |
+| Start Command | npm start |
+| Instance Type | Free |
 
-Thay đổi phiên bản ứng dụng từ 1.0 thành 1.1
-trong file views/index.pug và Commit changes.
+### Ảnh 5. Triển khai ứng dụng thành công
 
-![GitHub](images/07-commit.png)
+![Triển khai Render](images/05-render.png)
 
-### Bước 6: Render triển khai bản cập nhật
+Ứng dụng được triển khai trên Render
+và chuyển sang trạng thái Live.
 
-![Update](images/08-update.png)
+### Ảnh 6. Website hoạt động trên hosting
 
-### Bước 7: Kết quả sau khi cập nhật
+![Website trực tuyến](images/06-host.png)
 
-![Version 1.1](images/09-version.png)
+Ứng dụng có thể truy cập thông qua đường dẫn
+hosting và thực hiện chức năng tính điểm.
 
-## Kết luận
+## 3. Đường dẫn ứng dụng trực tuyến
 
-Ứng dụng được xây dựng nhằm đáp ứng các yêu cầu
-về Pug, POST, xử lý dữ liệu, Middleware và hosting.
+https://bt04-duyanh.onrender.com
 
-Sinh viên thực hiện: Nguyễn Lê Duy Anh.
+## 4. Cập nhật ứng dụng thông qua GitHub
+
+Thực hiện cập nhật ứng dụng từ phiên bản 1.0
+lên phiên bản 1.1.
+
+Các bước thực hiện:
+
+1. Truy cập repository NodeJS trên GitHub.
+2. Mở thư mục Bai04/Bt04/views.
+3. Chỉnh sửa tập tin index.pug.
+4. Thay đổi phiên bản 1.0 thành 1.1.
+5. Commit changes để lưu mã nguồn.
+6. Triển khai mã nguồn mới trên Render.
+7. Kiểm tra giao diện sau khi cập nhật.
+
+### Ảnh 7. Cập nhật mã nguồn trên GitHub
+
+![Cập nhật GitHub](images/07-commit.png)
+
+Nội dung Commit:
+
+Cập nhật Trạm Điểm lên phiên bản 1.1.
+
+Mã Commit: ebce0b2.
+
+### Ảnh 8. Render triển khai bản cập nhật
+
+![Cập nhật Render](images/08-update.png)
+
+Render triển khai thành công mã nguồn mới
+từ GitHub và hiển thị trạng thái Deploy live.
+
+### Ảnh 9. Giao diện sau khi cập nhật
+
+![Phiên bản 1.1](images/09-version.png)
+
+Giao diện ứng dụng hiển thị phiên bản 1.1
+sau khi cập nhật thành công trên hosting.
+
+## 5. Liên kết nộp bài
+
+- GitHub:
+
+https://github.com/dianh2456/NodeJS/tree/master/Bai04/Bt04
+
+- Hosting:
+
+https://bt04-duyanh.onrender.com
+
+---
+
+## KẾT LUẬN
+
+Thông qua bài thực hành, sinh viên đã vận dụng
+Node.js, Express và Pug để xây dựng ứng dụng
+tính điểm và xếp loại học tập.
+
+Ứng dụng thực hiện xử lý biểu mẫu, kiểm tra dữ liệu,
+tính toán kết quả và hiển thị thông báo lỗi.
+
+Bài thực hành cũng giúp sinh viên rèn luyện kỹ năng
+quản lý mã nguồn bằng GitHub, triển khai ứng dụng
+trên Render và cập nhật phiên bản trực tuyến.
+
+---
+
+**Tác giả: Nguyễn Lê Duy Anh**
+
+**TRẠM ĐIỂM – DẤU ẤN CÁ NHÂN**
+
+**HỌC HỎI – SÁNG TẠO – CHINH PHỤC**
+
+© 2026 Nguyễn Lê Duy Anh.
