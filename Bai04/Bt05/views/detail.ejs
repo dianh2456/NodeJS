@@ -1,0 +1,35 @@
+<%- include('header') %>
+
+    <section class="panel">
+
+        <small>HỒ SƠ SÁCH / <%= book.id %></small>
+
+        <h1>
+            <%= book.name %>
+        </h1>
+
+        <p>Tác giả:
+            <%= book.author %>
+        </p>
+
+        <p>Thể loại:
+            <%= book.category %>
+        </p>
+
+        <p>Năm xuất bản:
+            <%= book.year %>
+        </p>
+
+        <p>Số lượng:
+            <%= book.quantity %>
+        </p>
+
+        <a class="btn" href="/books/<%= encodeURIComponent(book.id) %>/edit">
+        Chỉnh sửa
+    </a>
+
+        <a class="btn" href="/">Quay lại</a>
+
+    </section>
+
+    <%- include('footer') %>

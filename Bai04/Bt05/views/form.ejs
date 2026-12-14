@@ -1,0 +1,53 @@
+<%- include('header') %>
+
+    <section class="panel">
+
+        <h1>
+            <%= editing ? 'Chỉnh sửa sách' : 'Thêm sách mới' %>
+        </h1>
+
+        <% if (error) { %>
+            <p class="error">
+                <%= error %>
+            </p>
+            <% } %>
+
+                <form method="post" action="<%= editing
+          ? '/books/' + encodeURIComponent(book.id) + '/edit'
+          : '/books' %>">
+
+                    <% [
+            ['id', 'Mã sách'],
+            ['name', 'Tên sách'],
+            ['author', 'Tác giả'],
+            ['category', 'Thể loại'],
+            ['year', 'Năm xuất bản'],
+            ['quantity', 'Số lượng']
+        ].forEach(([k, label]) => { %>
+
+                        <label>
+
+                <%= label %>
+
+                <input
+                    name="<%= k %>"
+                    value="<%= book[k] ?? '' %>"
+                    type="<%= ['year', 'quantity'].includes(k)
+                    ? 'number' : 'text' %>"
+                    <%= editing && k === 'id' ? 'readonly' : '' %>
+                    required
+                >
+
+            </label>
+
+                        <% }) %>
+
+                            <button>Lưu sách</button>
+
+                            <a class="btn" href="/">Hủy</a>
+
+                </form>
+
+    </section>
+
+    <%- include('footer') %>

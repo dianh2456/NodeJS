@@ -1,0 +1,101 @@
+<%- include('header') %>
+
+    <section class="hero">
+
+        <small>✦ BỘ SƯU TẬP CÁ NHÂN / 2026</small>
+
+        <h1>
+            Đọc khác biệt.<br>
+            <em>Sống sáng tạo.</em>
+        </h1>
+
+        <p>
+            Khám phá và quản lý kho sách của Nguyễn Lê Duy Anh.
+        </p>
+
+        <div class="stats">
+            <div>
+                <strong><%= total %></strong> Đầu sách
+            </div>
+
+            <div>
+                <strong><%= quantity %></strong> Cuốn trong kho
+            </div>
+        </div>
+
+    </section>
+
+    <div class="sectionhead" id="collection">
+        <div>
+            <small>BỘ SƯU TẬP</small>
+            <h2>Khám phá kho sách</h2>
+        </div>
+
+        <span><%= books.length %> kết quả</span>
+    </div>
+
+    <form class="search" action="/">
+        <input name="q" value="<%= q %>" placeholder="Tìm tên sách, tác giả, thể loại...">
+
+        <button>Tìm kiếm</button>
+        <a class="btn" href="/">Tất cả</a>
+    </form>
+
+    <div class="grid">
+
+        <% books.forEach((b, i) => { %>
+
+            <article>
+
+                <div class="cover c<%= i % 6 %>">
+
+                    <small>
+                <%= b.id %> / <%= b.category %>
+            </small>
+
+                    <h2>
+                        <%= b.name %>
+                    </h2>
+
+                    <span class="coverart">✳</span>
+
+                </div>
+
+                <p>
+                    <%= b.author %> ·
+                        <%= b.year %>
+                </p>
+
+                <p>
+                    Trong kho: <b><%= b.quantity %></b>
+                </p>
+
+                <div class="actions">
+
+                    <a href="/books/<%= encodeURIComponent(b.id) %>">
+                Chi tiết
+            </a>
+
+                    <a href="/books/<%= encodeURIComponent(b.id) %>/edit">
+                Sửa
+            </a>
+
+                    <form method="post" action="/books/<%= encodeURIComponent(b.id) %>/delete" onsubmit="return confirm('Bạn có chắc muốn xóa sách?')">
+                        <button class="danger">Xóa</button>
+                    </form>
+
+                </div>
+
+            </article>
+
+            <% }) %>
+
+    </div>
+
+    <% if (!books.length) { %>
+
+        <p>Không tìm thấy sách phù hợp.</p>
+
+        <% } %>
+
+            <%- include('footer') %>
