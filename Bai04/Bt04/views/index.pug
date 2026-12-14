@@ -1,0 +1,164 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Trạm Điểm | Nguyễn Lê Duy Anh
+    link(rel="stylesheet" href="/style.css")
+
+  body
+    .container
+      nav.navbar
+        .logo DA.
+        .brand GÓC SÁNG TẠO DUY ANH
+        .version PHIÊN BẢN 1.0
+
+      header.hero
+        .hero-content
+          .eyebrow BÀI THỰC HÀNH SỐ 04
+          h1 TRẠM
+            br
+            span ĐIỂM.
+          p HỆ THỐNG TÍNH ĐIỂM VÀ XẾP LOẠI HỌC TẬP
+          .signature NGUYỄN LÊ DUY ANH
+
+        .hero-art
+          .circle
+            .cross ✕
+          .art-number 04
+          .art-text VƯỢT QUA GIỚI HẠN
+
+      .ticker
+        span ✳ DẤU ẤN CÁ NHÂN
+        span KHÔNG NGỪNG HỌC HỎI
+        span SÁNG TẠO MỖI NGÀY ✳
+
+      .dashboard
+        main.input-panel
+          .section-label 01 / THÔNG TIN
+          h2 NHẬP ĐIỂM.
+
+          if error
+            .error
+              strong ⚠ DỮ LIỆU KHÔNG HỢP LỆ
+              p= error
+
+          form(action="/calculate" method="POST" novalidate)
+            .name-field
+              label(for="name") HỌ VÀ TÊN SINH VIÊN
+              input#name(
+                type="text"
+                name="name"
+                placeholder="Nhập họ và tên..."
+                value=form.name || ''
+              )
+
+            .score-row
+              .score-label
+                label(for="regular") ĐIỂM THƯỜNG XUYÊN
+                span TRỌNG SỐ 20%
+              input#regular(
+                type="number"
+                name="regular"
+                min="0"
+                max="10"
+                step="0.01"
+                placeholder="00"
+                value=form.regular || ''
+              )
+
+            .score-row
+              .score-label
+                label(for="midterm") ĐIỂM GIỮA KỲ
+                span TRỌNG SỐ 30%
+              input#midterm(
+                type="number"
+                name="midterm"
+                min="0"
+                max="10"
+                step="0.01"
+                placeholder="00"
+                value=form.midterm || ''
+              )
+
+            .score-row
+              .score-label
+                label(for="final") ĐIỂM CUỐI KỲ
+                span TRỌNG SỐ 50%
+              input#final(
+                type="number"
+                name="final"
+                min="0"
+                max="10"
+                step="0.01"
+                placeholder="00"
+                value=form.final || ''
+              )
+
+            .actions
+              button(type="submit") TÍNH ĐIỂM ↗
+              a.reset(href="/") NHẬP LẠI
+
+        aside.result-panel
+          .section-label 02 / ĐÁNH GIÁ
+          h2 KẾT QUẢ.
+
+          if result
+            .result-name= result.name
+            .average= result.average
+            .rank Xếp loại: #{result.rank}
+
+            .result-detail
+              p Điểm thường xuyên: #{result.regular}
+              p Điểm giữa kỳ: #{result.midterm}
+              p Điểm cuối kỳ: #{result.final}
+
+            .formula
+              | #{result.regular} × 20% +
+              | #{result.midterm} × 30% +
+              | #{result.final} × 50%
+          else
+            .average --.--
+            .rank CHƯA CÓ ĐIỂM
+            p Nhập đầy đủ thông tin để xem kết quả học tập.
+
+          .barcode
+          .serial DUY ANH — BÀI 04
+
+      section.ranking
+        .section-label 03 / TIÊU CHÍ ĐÁNH GIÁ
+        h2 BẢNG XẾP LOẠI.
+
+        .rank-grid
+          .rank-card
+            strong 01
+            span XUẤT SẮC
+            small Từ 9 đến 10
+
+          .rank-card
+            strong 02
+            span GIỎI
+            small Từ 8 đến dưới 9
+
+          .rank-card
+            strong 03
+            span KHÁ
+            small Từ 6.5 đến dưới 8
+
+          .rank-card
+            strong 04
+            span TRUNG BÌNH
+            small Từ 5 đến dưới 6.5
+
+          .rank-card
+            strong 05
+            span YẾU
+            small Dưới 5 điểm
+
+      .bottom-banner
+        | ✳ HỌC HỎI — SÁNG TẠO — CHINH PHỤC ✳
+
+      footer
+        strong NGUYỄN LÊ DUY ANH © 2026
+        p SẢN PHẨM THỰC HÀNH CÁ NHÂN
+        small PHIÊN BẢN 1.0

@@ -1,0 +1,15 @@
+{
+    "name": "grade-studio-duyanh",
+    "version": "1.0.0",
+    "description": "Ung dung tinh diem - Nguyen Le Duy Anh",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "author": "Nguyen Le Duy Anh",
+    "license": "ISC",
+    "dependencies": {
+        "express": "^4.21.2",
+        "pug": "^3.0.3"
+    }
+}
